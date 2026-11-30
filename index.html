@@ -3,288 +3,649 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReceiptFlow CSV — تحويل الفواتير والمصاريف إلى CSV بسهولة</title>
+  <title>ReceiptFlow CSV — تحويل الفواتير والمصاريف إلى ملفات CSV</title>
   <meta
     name="description"
-    content="أداة ReceiptFlow CSV لتحويل بيانات الفواتير والمصاريف إلى ملفات CSV منظمة وجاهزة للجدولة والتحليل بالعربي والإنجليزي."
+    content="ReceiptFlow CSV أداة سريعة وعملية لتحويل بيانات الفواتير والمصاريف إلى ملفات CSV منظمة بالعربي والإنجليزي مع خطة مجانية وخطة Pro."
   />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #162033;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #243249;
+      --primary: #22d3ee;
+      --primary-ink: #042f2e;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --border: #334155;
+      --badge-bg: rgba(34, 211, 238, 0.12);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #132038 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.7;
-      padding: 24px 16px 60px;
+      line-height: 1.75;
+      padding: 20px 16px 64px;
     }
-    .container {
-      max-width: 820px;
+
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
     }
-    .topbar {
+
+    /* Header */
+    .nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 28px;
+      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(22, 32, 51, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 24px;
     }
+
     .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.2px;
     }
-    .lang-btn {
-      background: var(--card);
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    .lang-toggle {
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       padding: 7px 14px;
-      border-radius: 8px;
-      cursor: pointer;
+      border-radius: 9px;
       font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+
+    .lang-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hero */
     .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 22px;
-      margin-bottom: 22px;
+      background: linear-gradient(145deg, rgba(22, 32, 51, 0.96), rgba(15, 23, 42, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
     }
+
+    .pill {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
     h1 {
-      font-size: 1.75rem;
-      margin-bottom: 12px;
+      font-size: 1.85rem;
       line-height: 1.35;
+      margin-bottom: 12px;
+      font-weight: 800;
     }
-    .lead {
+
+    .hero-sub {
       color: var(--muted);
       font-size: 1.02rem;
-      margin-bottom: 20px;
-    }
-    .cta-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #082f49;
-    }
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      max-width: 720px;
       margin-bottom: 22px;
     }
-    .box {
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: 0.15s ease;
+    }
+
+    .btn-main {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .btn-main:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--muted);
+    }
+
+    /* Section Headings */
+    .sec-head {
+      margin: 28px 0 14px;
+    }
+
+    .sec-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 20px;
     }
-    h2 {
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-      color: var(--accent);
-    }
-    ul {
-      padding-right: 18px;
-      padding-left: 18px;
-      color: var(--muted);
-    }
-    li {
+
+    .card h3 {
+      font-size: 1.05rem;
       margin-bottom: 8px;
-    }
-    .price-tag {
-      font-size: 1.5rem;
-      font-weight: 700;
       color: var(--text);
-      margin: 10px 0 14px;
     }
-    .note {
-      font-size: 0.92rem;
+
+    .card p {
       color: var(--muted);
-      margin-top: 10px;
+      font-size: 0.93rem;
     }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan.pro {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .plan-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .plan-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--primary);
+    }
+
+    .plan-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .price-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .price-row + .price-row {
+      border-top: 1px dashed var(--line);
+      margin-top: 6px;
+      padding-top: 10px;
+    }
+
+    .price-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .price-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .plan.pro .price-val {
+      color: var(--primary);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-inline-start: 22px;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .plan .btn {
+      width: 100%;
+    }
+
+    /* Contact / Delivery */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-top: 24px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .mail-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .mail-link:hover {
+      text-decoration: underline;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 28px;
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 560px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      .hero {
+        padding: 24px 18px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">ReceiptFlow CSV</div>
-      <button class="lang-btn" id="toggleLang" type="button">English</button>
-    </div>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>ReceiptFlow CSV</span>
+      </div>
+      <button type="button" class="lang-toggle" id="langBtn">English</button>
+    </header>
 
     <section class="hero">
-      <h1 id="heroTitle">حوّل بيانات الفواتير والمصاريف إلى ملف CSV منظم في ثوانٍ</h1>
-      <p class="lead" id="heroLead">
-        أداة عملية تعمل مباشرة من المتصفح على الموبايل أو الكمبيوتر لمساعدة أصحاب المشاريع الصغيرة، المحاسبين، والمستقلين على تنظيم المصاريف وتصديرها بصيغة CSV.
+      <span class="pill" id="pillText">أداة تنظيم الفواتير والمصاريف</span>
+      <h1 id="heroTitle">حوّل بيانات الفواتير والمصاريف إلى ملفات CSV منظمة بدقة</h1>
+      <p class="hero-sub" id="heroSub">
+        واجهة عملية تعمل مباشرة من المتصفح على الموبايل والكمبيوتر لدعم اللغتين العربية والإنجليزية، ومصممة لتسهيل ترتيب المصاريف وتصديرها للجدولة والمحاسبة.
       </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="#pro" id="ctaPrimary">احصل على نسخة Pro</a>
-        <a class="btn btn-secondary" href="#how" id="ctaSecondary">كيف تعمل الأداة؟</a>
+      <div class="actions">
+        <a href="#pricing" class="btn btn-main" id="heroCta">استعرض الخطط والأسعار</a>
+        <a href="#features" class="btn btn-ghost" id="heroSec">مميزات الأداة</a>
       </div>
     </section>
 
-    <section class="grid" id="how">
-      <div class="box">
-        <h2 id="howTitle">كيف تعمل الأداة؟</h2>
-        <ul id="howList">
-          <li>إدخال أو لصق بيانات الفواتير والمصاريف بسهولة.</li>
-          <li>ترتيب الحقول وتجهيزها بشكل منسق.</li>
-          <li>تصدير النتيجة كملف CSV جاهز للفتح في برامج الجداول.</li>
-        </ul>
+    <section id="features">
+      <div class="sec-head">
+        <h2 class="sec-title" id="featSecTitle">لماذا ReceiptFlow CSV؟</h2>
+        <p class="sec-desc" id="featSecDesc">تصميم بسيط وسريع يركز على تحويل البيانات إلى جداول جاهزة دون تعقيد.</p>
       </div>
-
-      <div class="box" id="pro">
-        <h2 id="proTitle">نسخة ReceiptFlow CSV Pro</h2>
-        <div class="price-tag" id="proPrice">اكتب السعر هنا (مثال: 250 ج.م / $15)</div>
-        <ul id="proList">
-          <li>حزمة نسخة Pro الكاملة جاهزة للتشغيل الفوري.</li>
-          <li>دعم عربي وإنجليزي لواجهة العمل والبيانات.</li>
-          <li>تسليم الملف للعميل بعد تأكيد إتمام الطلب والدفع.</li>
-        </ul>
-        <a class="btn btn-primary" href="#contact" id="buyBtn">طلب نسخة Pro</a>
+      <div class="features-grid">
+        <div class="card">
+          <h3 id="f1Title">دعم عربي وإنجليزي</h3>
+          <p id="f1Desc">تنظيم بيانات الفواتير والمصاريف وتصديرها بوضوح مع مراعاة اتجاه النص العربي والإنجليزي.</p>
+        </div>
+        <div class="card">
+          <h3 id="f2Title">تصدير CSV فوري</h3>
+          <p id="f2Desc">الحصول على ملف CSV منظم وجاهز للفتح في برامج الجداول والملفات المحاسبية.</p>
+        </div>
+        <div class="card">
+          <h3 id="f3Title">تشغيل مرن من المتصفح</h3>
+          <p id="f3Desc">إمكانية الاستخدام بسهولة من الهاتف أو الكمبيوتر بدون إعدادات معقدة.</p>
+        </div>
       </div>
     </section>
 
-    <section class="box" id="contact">
-      <h2 id="contactTitle">الشراء والتواصل</h2>
-      <p class="lead" style="margin-bottom: 10px;" id="contactText">
-        لشراء نسخة Pro أو الاستفسار عن طريقة الدفع واستلام الملف، تواصل مباشرة عبر:
+    <section id="pricing">
+      <div class="sec-head">
+        <h2 class="sec-title" id="priceSecTitle">الخطط والأسعار</h2>
+        <p class="sec-desc" id="priceSecDesc">ابدأ بالخطة المجانية أو انتقل إلى Pro للحصول على الحزمة الكاملة.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- الخطة المجانية -->
+        <article class="plan">
+          <div>
+            <div class="plan-top">
+              <h3 class="plan-name" id="freeName">الخطة المجانية (Free)</h3>
+              <span class="plan-badge" id="freeBadge">أساسي</span>
+            </div>
+            <p class="plan-sub" id="freeSub">مناسبة للتجربة والتعرف على طريقة عمل الأداة.</p>
+
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-label" id="freePriceLabel">التكلفة</span>
+                <span class="price-val" id="freePriceVal">$0</span>
+              </div>
+            </div>
+
+            <ul class="plan-list" id="freeList">
+              <li>تجربة أساسية لتحويل بيانات الفواتير إلى CSV.</li>
+              <li>واجهة واضحة وسريعة على المتصفح.</li>
+              <li>مناسبة لاختبار الأداة قبل الترقية.</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-ghost" id="freeBtn">ابدأ بالمجانية</a>
+        </article>
+
+        <!-- خطة Pro -->
+        <article class="plan pro">
+          <div>
+            <div class="plan-top">
+              <h3 class="plan-name" id="proName">خطة Pro</h3>
+              <span class="plan-badge" id="proBadge">الأكثر تكاملاً</span>
+            </div>
+            <p class="plan-sub" id="proSub">حزمة Pro الكاملة للاستخدام المستمر والمنظم.</p>
+
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-label" id="monthlyLabel">الاشتراك الشهري</span>
+                <span class="price-val" id="monthlyVal">$19 / شهر</span>
+              </div>
+              <div class="price-row">
+                <span class="price-label" id="yearlyLabel">الاشتراك السنوي</span>
+                <span class="price-val" id="yearlyVal">$190 / سنة</span>
+              </div>
+            </div>
+
+            <ul class="plan-list" id="proList">
+              <li>نسخة ReceiptFlow CSV Pro الكاملة.</li>
+              <li>دعم كامل للعمل بالعربية والإنجليزية.</li>
+              <li>تسليم الحزمة مباشرة بعد تأكيد الطلب والدفع.</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-main" id="proBtn">اشترك في Pro</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-box" id="contact">
+      <h2 class="sec-title" id="contactTitle">الطلب والتواصل</h2>
+      <p id="contactDesc">
+        للحصول على نسخة Pro الشهرية ($19) أو السنوية ($190) أو الاستفسار عن طرق الدفع وتسليم الملف، تواصل مباشرة عبر البريد الإلكتروني:
       </p>
-      <!-- غيّر الرابط أو البريد الإلكتروني بالبيانات الخاصة بك -->
-      <p id="contactLink">
-        التواصل المباشر: <a href="mailto:your-email@example.com" style="color: var(--accent);">your-email@example.com</a>
+      <p style="margin-bottom: 6px;">
+        <strong id="mailLabel">البريد الإلكتروني:</strong>
+        <a href="mailto:Eliasgrey.author@outlook.com" class="mail-link">Eliasgrey.author@outlook.com</a>
       </p>
-      <p class="note" id="deliveryNote">
-        ملاحظة: يتم إرسال ملف نسخة Pro بعد تأكيد عملية الدفع مباشرة.
+      <p id="deliveryNote" style="font-size: 0.88rem; margin-bottom: 0;">
+        يتم تزويدك بتفاصيل الدفع وتسليم ملف نسخة Pro بعد تأكيد الطلب.
       </p>
     </section>
 
     <footer>
-      <span id="footerText">ReceiptFlow CSV — جميع الحقوق محفوظة</span>
+      <span id="footerCopy">ReceiptFlow CSV — جميع الحقوق محفوظة</span>
     </footer>
   </div>
 
   <script>
-    const toggleBtn = document.getElementById("toggleLang");
-    let currentLang = "ar";
+    const langBtn = document.getElementById("langBtn");
+    let lang = "ar";
 
-    const content = {
+    const dict = {
       en: {
         dir: "ltr",
         lang: "en",
         btn: "العربية",
-        title: "ReceiptFlow CSV — Convert Receipts & Expenses to CSV Easily",
-        desc: "ReceiptFlow CSV converts receipt and expense data into clean CSV files in Arabic and English.",
-        heroTitle: "Turn Receipt & Expense Data into Clean CSV Files in Seconds",
-        heroLead: "A fast browser-based tool for small business owners, bookkeepers, and freelancers to organize expenses and export ready-to-use CSV files.",
-        ctaPrimary: "Get Pro Version",
-        ctaSecondary: "How It Works",
-        howTitle: "How It Works",
-        howItems: [
-          "Enter or paste receipt and expense details easily.",
-          "Structure fields into a clean table layout.",
-          "Export as a CSV file ready for spreadsheet tools."
+        title: "ReceiptFlow CSV — Convert Receipts & Expenses into CSV Files",
+        desc: "ReceiptFlow CSV converts receipt and expense data into structured CSV files in Arabic and English with a Free plan and a Pro plan.",
+        pill: "Receipt & Expense CSV Tool",
+        heroTitle: "Turn Receipt & Expense Data into Clean CSV Files",
+        heroSub: "A fast browser-based tool for mobile and desktop with Arabic and English support to organize expenses and export ready-to-use CSV tables.",
+        heroCta: "View Plans & Pricing",
+        heroSec: "Key Features",
+        featSecTitle: "Why ReceiptFlow CSV?",
+        featSecDesc: "Simple, focused workflow built to turn raw entries into clean spreadsheets.",
+        f1Title: "Arabic & English Support",
+        f1Desc: "Organize and export receipt and expense data cleanly across Arabic and English text.",
+        f2Title: "Instant CSV Export",
+        f2Desc: "Generate structured CSV files ready to open in spreadsheet and accounting tools.",
+        f3Title: "Browser-Ready Workflow",
+        f3Desc: "Run smoothly from your phone or computer without heavy setup.",
+        priceSecTitle: "Plans & Pricing",
+        priceSecDesc: "Start with the Free plan or upgrade to Pro for the full package.",
+        freeName: "Free Plan",
+        freeBadge: "Starter",
+        freeSub: "Great for trying the tool and exploring basic CSV conversion.",
+        freePriceLabel: "Price",
+        freePriceVal: "$0",
+        freeItems: [
+          "Basic receipt-to-CSV conversion trial.",
+          "Clean, responsive browser experience.",
+          "Ideal for testing before upgrading."
         ],
-        proTitle: "ReceiptFlow CSV Pro",
-        proPrice: "Set Price Here (e.g. $15)",
+        freeBtn: "Start Free",
+        proName: "Pro Plan",
+        proBadge: "Full Package",
+        proSub: "Complete ReceiptFlow CSV Pro package for regular workflows.",
+        monthlyLabel: "Monthly",
+        monthlyVal: "$19 / mo",
+        yearlyLabel: "Yearly",
+        yearlyVal: "$190 / yr",
         proItems: [
-          "Complete Pro package ready to run locally.",
-          "Arabic and English support.",
-          "Delivered after payment confirmation."
+          "Full ReceiptFlow CSV Pro package.",
+          "Arabic and English workflow support.",
+          "Delivered after order and payment confirmation."
         ],
-        buyBtn: "Order Pro",
-        contactTitle: "Purchase & Contact",
-        contactText: "To order the Pro version or ask about payment and delivery, reach out via:",
-        contactPrefix: "Direct Contact: ",
-        deliveryNote: "Note: The Pro package is delivered after payment confirmation.",
-        footerText: "ReceiptFlow CSV — All Rights Reserved"
+        proBtn: "Get Pro",
+        contactTitle: "Order & Contact",
+        contactDesc: "To get the Monthly ($19) or Yearly ($190) Pro plan or ask about payment and file delivery, email directly:",
+        mailLabel: "Email: ",
+        deliveryNote: "Payment details and the Pro package are provided after order confirmation.",
+        footerCopy: "ReceiptFlow CSV — All Rights Reserved"
       },
       ar: {
         dir: "rtl",
         lang: "ar",
         btn: "English",
-        title: "ReceiptFlow CSV — تحويل الفواتير والمصاريف إلى CSV بسهولة",
-        desc: "أداة ReceiptFlow CSV لتحويل بيانات الفواتير والمصاريف إلى ملفات CSV منظمة وجاهزة للجدولة والتحليل بالعربي والإنجليزي.",
-        heroTitle: "حوّل بيانات الفواتير والمصاريف إلى ملف CSV منظم في ثوانٍ",
-        heroLead: "أداة عملية تعمل مباشرة من المتصفح على الموبايل أو الكمبيوتر لمساعدة أصحاب المشاريع الصغيرة، المحاسبين، والمستقلين على تنظيم المصاريف وتصديرها بصيغة CSV.",
-        ctaPrimary: "احصل على نسخة Pro",
-        ctaSecondary: "كيف تعمل الأداة؟",
-        howTitle: "كيف تعمل الأداة؟",
-        howItems: [
-          "إدخال أو لصق بيانات الفواتير والمصاريف بسهولة.",
-          "ترتيب الحقول وتجهيزها بشكل منسق.",
-          "تصدير النتيجة كملف CSV جاهز للفتح في برامج الجداول."
+        title: "ReceiptFlow CSV — تحويل الفواتير والمصاريف إلى ملفات CSV",
+        desc: "ReceiptFlow CSV أداة سريعة وعملية لتحويل بيانات الفواتير والمصاريف إلى ملفات CSV منظمة بالعربي والإنجليزي مع خطة مجانية وخطة Pro.",
+        pill: "أداة تنظيم الفواتير والمصاريف",
+        heroTitle: "حوّل بيانات الفواتير والمصاريف إلى ملفات CSV منظمة بدقة",
+        heroSub: "واجهة عملية تعمل مباشرة من المتصفح على الموبايل والكمبيوتر لدعم اللغتين العربية والإنجليزية، ومصممة لتسهيل ترتيب المصاريف وتصديرها للجدولة والمحاسبة.",
+        heroCta: "استعرض الخطط والأسعار",
+        heroSec: "مميزات الأداة",
+        featSecTitle: "لماذا ReceiptFlow CSV؟",
+        featSecDesc: "تصميم بسيط وسريع يركز على تحويل البيانات إلى جداول جاهزة دون تعقيد.",
+        f1Title: "دعم عربي وإنجليزي",
+        f1Desc: "تنظيم بيانات الفواتير والمصاريف وتصديرها بوضوح مع مراعاة اتجاه النص العربي والإنجليزي.",
+        f2Title: "تصدير CSV فوري",
+        f2Desc: "الحصول على ملف CSV منظم وجاهز للفتح في برامج الجداول والملفات المحاسبية.",
+        f3Title: "تشغيل مرن من المتصفح",
+        f3Desc: "إمكانية الاستخدام بسهولة من الهاتف أو الكمبيوتر بدون إعدادات معقدة.",
+        priceSecTitle: "الخطط والأسعار",
+        priceSecDesc: "ابدأ بالخطة المجانية أو انتقل إلى Pro للحصول على الحزمة الكاملة.",
+        freeName: "الخطة المجانية (Free)",
+        freeBadge: "أساسي",
+        freeSub: "مناسبة للتجربة والتعرف على طريقة عمل الأداة.",
+        freePriceLabel: "التكلفة",
+        freePriceVal: "$0",
+        freeItems: [
+          "تجربة أساسية لتحويل بيانات الفواتير إلى CSV.",
+          "واجهة واضحة وسريعة على المتصفح.",
+          "مناسبة لاختبار الأداة قبل الترقية."
         ],
-        proTitle: "نسخة ReceiptFlow CSV Pro",
-        proPrice: "اكتب السعر هنا (مثال: 250 ج.م / $15)",
+        freeBtn: "ابدأ بالمجانية",
+        proName: "خطة Pro",
+        proBadge: "الأكثر تكاملاً",
+        proSub: "حزمة Pro الكاملة للاستخدام المستمر والمنظم.",
+        monthlyLabel: "الاشتراك الشهري",
+        monthlyVal: "$19 / شهر",
+        yearlyLabel: "الاشتراك السنوي",
+        yearlyVal: "$190 / سنة",
         proItems: [
-          "حزمة نسخة Pro الكاملة جاهزة للتشغيل الفوري.",
-          "دعم عربي وإنجليزي لواجهة العمل والبيانات.",
-          "تسليم الملف للعميل بعد تأكيد إتمام الطلب والدفع."
+          "نسخة ReceiptFlow CSV Pro الكاملة.",
+          "دعم كامل للعمل بالعربية والإنجليزية.",
+          "تسليم الحزمة مباشرة بعد تأكيد الطلب والدفع."
         ],
-        buyBtn: "طلب نسخة Pro",
-        contactTitle: "الشراء والتواصل",
-        contactText: "لشراء نسخة Pro أو الاستفسار عن طريقة الدفع واستلام الملف، تواصل مباشرة عبر:",
-        contactPrefix: "التواصل المباشر: ",
-        deliveryNote: "ملاحظة: يتم إرسال ملف نسخة Pro بعد تأكيد عملية الدفع مباشرة.",
-        footerText: "ReceiptFlow CSV — جميع الحقوق محفوظة"
+        proBtn: "اشترك في Pro",
+        contactTitle: "الطلب والتواصل",
+        contactDesc: "للحصول على نسخة Pro الشهرية ($19) أو السنوية ($190) أو الاستفسار عن طرق الدفع وتسليم الملف، تواصل مباشرة عبر البريد الإلكتروني:",
+        mailLabel: "البريد الإلكتروني: ",
+        deliveryNote: "يتم تزويدك بتفاصيل الدفع وتسليم ملف نسخة Pro بعد تأكيد الطلب.",
+        footerCopy: "ReceiptFlow CSV — جميع الحقوق محفوظة"
       }
     };
 
-    toggleBtn.addEventListener("click", () => {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      const d = content[currentLang];
+    langBtn.addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      const d = dict[lang];
+
       document.documentElement.lang = d.lang;
       document.documentElement.dir = d.dir;
       document.title = d.title;
       document.querySelector('meta[name="description"]').setAttribute("content", d.desc);
-      toggleBtn.textContent = d.btn;
+
+      langBtn.textContent = d.btn;
+      document.getElementById("pillText").textContent = d.pill;
       document.getElementById("heroTitle").textContent = d.heroTitle;
-      document.getElementById("heroLead").textContent = d.heroLead;
-      document.getElementById("ctaPrimary").textContent = d.ctaPrimary;
-      document.getElementById("ctaSecondary").textContent = d.ctaSecondary;
-      document.getElementById("howTitle").textContent = d.howTitle;
-      document.getElementById("howList").innerHTML = d.howItems.map(i => `<li>${i}</li>`).join("");
-      document.getElementById("proTitle").textContent = d.proTitle;
-      document.getElementById("proPrice").textContent = d.proPrice;
-      document.getElementById("proList").innerHTML = d.proItems.map(i => `<li>${i}</li>`).join("");
-      document.getElementById("buyBtn").textContent = d.buyBtn;
+      document.getElementById("heroSub").textContent = d.heroSub;
+      document.getElementById("heroCta").textContent = d.heroCta;
+      document.getElementById("heroSec").textContent = d.heroSec;
+
+      document.getElementById("featSecTitle").textContent = d.featSecTitle;
+      document.getElementById("featSecDesc").textContent = d.featSecDesc;
+      document.getElementById("f1Title").textContent = d.f1Title;
+      document.getElementById("f1Desc").textContent = d.f1Desc;
+      document.getElementById("f2Title").textContent = d.f2Title;
+      document.getElementById("f2Desc").textContent = d.f2Desc;
+      document.getElementById("f3Title").textContent = d.f3Title;
+      document.getElementById("f3Desc").textContent = d.f3Desc;
+
+      document.getElementById("priceSecTitle").textContent = d.priceSecTitle;
+      document.getElementById("priceSecDesc").textContent = d.priceSecDesc;
+
+      document.getElementById("freeName").textContent = d.freeName;
+      document.getElementById("freeBadge").textContent = d.freeBadge;
+      document.getElementById("freeSub").textContent = d.freeSub;
+      document.getElementById("freePriceLabel").textContent = d.freePriceLabel;
+      document.getElementById("freePriceVal").textContent = d.freePriceVal;
+      document.getElementById("freeList").innerHTML = d.freeItems.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("freeBtn").textContent = d.freeBtn;
+
+      document.getElementById("proName").textContent = d.proName;
+      document.getElementById("proBadge").textContent = d.proBadge;
+      document.getElementById("proSub").textContent = d.proSub;
+      document.getElementById("monthlyLabel").textContent = d.monthlyLabel;
+      document.getElementById("monthlyVal").textContent = d.monthlyVal;
+      
+      document.document.getElementById("yearlyLabel").textContent = d.yearlyLabel;
+      document.getElementById("yearlyVal").textContent = d.yearlyVal;
+      document.getElementById("proList").innerHTML = d.proItems.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("proBtn").textContent = d.proBtn;
+
       document.getElementById("contactTitle").textContent = d.contactTitle;
-      document.getElementById("contactText").textContent = d.contactText;
+      document.getElementById("contactDesc").textContent = d.contactDesc;
       document.getElementById("deliveryNote").textContent = d.deliveryNote;
-      document.getElementById("footerText").textContent = d.footerText;
+      document.getElementById("footerCopy").textContent = d.footerCopy;
     });
   </script>
 </body>
